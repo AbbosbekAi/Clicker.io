@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Cube Clicker - Kublarni yig'!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <div class="game-container">
+        <!-- Yuqori panel -->
+        <div class="top-panel">
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-icon">🔮</span>
+                    <span class="stat-value" id="cubesValue">0</span>
+                    <span class="stat-label">Kublar</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">⚡</span>
+                    <span class="stat-value" id="cpsValue">0</span>
+                    <span class="stat-label">Kub/sek</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">💪</span>
+                    <span class="stat-value" id="powerValue">1</span>
+                    <span class="stat-label">Kuch</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kundalik bonus -->
+        <div id="dailyBonus" class="daily-bonus hidden">
+            <div class="bonus-content">
+                <span>🎁 KUNLIK BONUS!</span>
+                <span id="bonusAmount">0</span>
+                <button id="claimBonusBtn">⚡ OLISH</button>
+            </div>
+        </div>
+
+        <!-- Asosiy kub -->
+        <div class="cube-container">
+            <div id="clickCube" class="click-cube">
+                <div class="cube-inner">
+                    <span id="cubeEmoji" class="cube-emoji">🧊</span>
+                </div>
+            </div>
+            <div class="click-hint">👇 BOSING! 👇</div>
+        </div>
+
+        <!-- Skinlar (rangli kublar) -->
+        <div class="skins-panel">
+            <h3>🎨 KUB SKINLARI</h3>
+            <div class="skins-list" id="skinsList"></div>
+        </div>
+
+        <!-- Upgrade do'koni -->
+        <div class="shop-panel">
+            <h3>📦 YANGILANISHLAR</h3>
+            <div class="upgrades-list" id="upgradesList"></div>
+        </div>
+
+        <!-- Achievementlar -->
+        <div class="achievements-panel">
+            <h3>🏆 ACHIEVEMENTLAR</h3>
+            <div class="achievements-list" id="achievementsList"></div>
+        </div>
+
+        <!-- Pastki menu -->
+        <div class="bottom-menu">
+            <button id="statsBtn" class="menu-btn">📊 Statistika</button>
+            <button id="globalRankBtn" class="menu-btn">🌍 Global reyting</button>
+            <button id="resetBtn" class="menu-btn reset-btn">🔄 Qayta boshlash</button>
+        </div>
+    </div>
+
+    <!-- Statistika modal -->
+    <div id="statsModal" class="modal hidden">
+        <div class="modal-content">
+            <h2>📊 STATISTIKA</h2>
+            <div class="stats-list">
+                <p>🏆 Jami kublar: <span id="totalCubes">0</span></p>
+                <p>👆 Jami bosish: <span id="totalClicks">0</span></p>
+                <p>⭐ Eng ko'p kublar: <span id="bestScore">0</span></p>
+                <p>🔧 Sotib olingan: <span id="totalUpgrades">0</span></p>
+                <p>⚡ Eng yuqori CPS: <span id="bestCPS">0</span></p>
+                <p>🏆 Achievementlar: <span id="achievementCount">0</span>/10</p>
+            </div>
+            <button id="closeStatsBtn" class="close-btn">Yopish</button>
+        </div>
+    </div>
+
+    <!-- Global reyting modal -->
+    <div id="globalRankModal" class="modal hidden">
+        <div class="modal-content wide">
+            <h2>🌍 GLOBAL REYTING</h2>
+            <div class="rank-tabs">
+                <button id="topRankBtn" class="rank-tab active">🏆 Eng yaxshilar</button>
+                <button id="myRankBtn" class="rank-tab">👤 Mening o'rinim</button>
+            </div>
+            <div id="rankList" class="rank-list"></div>
+            <div id="myRankInfo" class="my-rank hidden"></div>
+            <button id="closeRankBtn" class="close-btn">Yopish</button>
+        </div>
+    </div>
+
+    <!-- Reset modal -->
+    <div id="resetModal" class="modal hidden">
+        <div class="modal-content">
+            <h2>⚠️ Diqqat!</h2>
+            <p>Barcha kublar va yangilanishlar <span style="color:#ff6644">YO'QOLADI</span>!</p>
+            <p>Global reytingdan chiqib ketasiz!</p>
+            <div class="modal-buttons">
+                <button id="confirmResetBtn" class="danger-btn">Ha, tozalash</button>
+                <button id="cancelResetBtn" class="cancel-btn">Yo'q, qaytish</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Partikllar canvasi -->
+    <canvas id="particleCanvas" class="particle-canvas"></canvas>
+
+    <script src="game.js"></script>
+</body>
+</html>

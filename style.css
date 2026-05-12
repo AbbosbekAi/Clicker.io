@@ -1,0 +1,463 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background: linear-gradient(135deg, #0a0a2a 0%, #0a0a1a 100%);
+    min-height: 100vh;
+    font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+    overflow-x: hidden;
+}   
+
+.game-container {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 15px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Yuqori panel */
+.top-panel {
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 1px solid rgba(255,170,68,0.3);
+}
+
+.stats {
+    display: flex;
+    justify-content: space-around;
+    gap: 10px;
+}
+
+.stat-item {
+    text-align: center;
+    flex: 1;
+}
+
+.stat-icon {
+    font-size: 24px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.stat-value {
+    font-size: 28px;
+    font-weight: bold;
+    color: #ffaa44;
+    display: block;
+    font-family: monospace;
+}
+
+.stat-label {
+    font-size: 10px;
+    color: #aaa;
+    letter-spacing: 1px;
+}
+
+/* Kundalik bonus */
+.daily-bonus {
+    background: linear-gradient(135deg, #ffaa44, #ff6644);
+    border-radius: 20px;
+    padding: 12px;
+    margin-bottom: 15px;
+    animation: pulse 1s infinite;
+}
+
+.bonus-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    font-weight: bold;
+}
+
+#claimBonusBtn {
+    background: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 40px;
+    font-weight: bold;
+    color: #ff6644;
+    cursor: pointer;
+}
+
+/* Kub */
+.cube-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 15px 0;
+}
+
+.click-cube {
+    width: 200px;
+    height: 200px;
+    background: linear-gradient(135deg, #ff6644, #ffaa44);
+    border-radius: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.05s linear;
+    box-shadow: 0 15px 35px rgba(255,100,0,0.3);
+    margin-bottom: 15px;
+}
+
+.click-cube:active {
+    transform: scale(0.96);
+}
+
+.cube-inner {
+    width: 160px;
+    height: 160px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cube-emoji {
+    font-size: 80px;
+}
+
+.click-hint {
+    color: #ffaa66;
+    font-size: 14px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.05); }
+}
+
+/* Skinlar paneli */
+.skins-panel {
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 12px;
+    margin-top: 10px;
+}
+
+.skins-panel h3 {
+    color: #ffaa44;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.skins-list {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 5px;
+}
+
+.skin-item {
+    background: rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 8px 12px;
+    text-align: center;
+    cursor: pointer;
+    min-width: 70px;
+    transition: all 0.2s;
+}
+
+.skin-item.active {
+    background: #ffaa44;
+    transform: scale(1.05);
+}
+
+.skin-item .skin-emoji {
+    font-size: 32px;
+    display: block;
+}
+
+.skin-item .skin-name {
+    font-size: 10px;
+    color: white;
+    margin-top: 4px;
+}
+
+/* Do'kon paneli */
+.shop-panel {
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 12px;
+    margin-top: 10px;
+}
+
+.shop-panel h3 {
+    color: #ffaa44;
+    font-size: 14px;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.upgrades-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+.upgrade-item {
+    background: rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.upgrade-item.disabled {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.upgrade-name {
+    font-weight: bold;
+    color: white;
+    font-size: 14px;
+}
+
+.upgrade-desc {
+    font-size: 10px;
+    color: #aaa;
+}
+
+.cost-value {
+    color: #ffaa44;
+    font-weight: bold;
+}
+
+/* Achievementlar paneli */
+.achievements-panel {
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 12px;
+    margin-top: 10px;
+}
+
+.achievements-panel h3 {
+    color: #ffaa44;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.achievements-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.achievement-item {
+    background: rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 6px 10px;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.achievement-item.unlocked {
+    background: linear-gradient(135deg, #ffaa44, #ff6644);
+}
+
+/* Pastki menu */
+.bottom-menu {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.menu-btn {
+    flex: 1;
+    background: rgba(0,0,0,0.6);
+    border: 1px solid #ffaa44;
+    padding: 10px;
+    border-radius: 40px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #ffaa44;
+    cursor: pointer;
+}
+
+.reset-btn {
+    border-color: #ff6644;
+    color: #ff6644;
+}
+
+/* Modal oynalar */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.95);
+    backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #1a1a2e, #0f0f1a);
+    border-radius: 32px;
+    padding: 20px;
+    max-width: 350px;
+    width: 90%;
+    text-align: center;
+    border: 2px solid #ffaa44;
+}
+
+.modal-content.wide {
+    max-width: 400px;
+}
+
+.rank-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.rank-tab {
+    flex: 1;
+    padding: 8px;
+    background: rgba(255,255,255,0.1);
+    border: none;
+    border-radius: 20px;
+    color: white;
+    cursor: pointer;
+}
+
+.rank-tab.active {
+    background: #ffaa44;
+    color: #0a0a2a;
+}
+
+.rank-list {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.rank-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    color: white;
+}
+
+.rank-item .rank {
+    color: #ffaa44;
+    font-weight: bold;
+}
+
+.rank-item .score {
+    color: #44ffaa;
+}
+
+.my-rank {
+    margin-top: 15px;
+    padding: 10px;
+    background: rgba(255,170,68,0.2);
+    border-radius: 16px;
+    color: white;
+}
+
+.stats-list p {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.stats-list p span {
+    color: #ffaa44;
+    font-weight: bold;
+}
+
+.close-btn, .danger-btn, .cancel-btn {
+    padding: 10px 20px;
+    border-radius: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.close-btn {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+}
+
+.danger-btn {
+    background: #ff6644;
+    border: none;
+    color: white;
+}
+
+.cancel-btn {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.particle-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media (max-width: 480px) {
+    .click-cube {
+        width: 160px;
+        height: 160px;
+    }
+    .cube-inner {
+        width: 120px;
+        height: 120px;
+    }
+    .cube-emoji {
+        font-size: 55px;
+    }
+    .stat-value {
+        font-size: 20px;
+    }
+}
